@@ -1,0 +1,22 @@
+name: Lean build and axiom audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          use-mathlib-cache: false
+      - name: Axiom audit (fails on sorryAx or any non-standard axiom)
+        run: lake env lean scripts/AxiomAudit.lean
+      - name: Theorem inventory is up to date
+        run: python3 scripts/theorem_inventory.py --check

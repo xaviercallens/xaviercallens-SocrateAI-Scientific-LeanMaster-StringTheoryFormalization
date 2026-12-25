@@ -1,13 +1,28 @@
 # Certified String Theory Formalization in Lean 4
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-blue.svg)](https://leanprover.github.io/)
-[![Verification](https://img.shields.io/badge/Kernel_Verification-100%25_Certified_(136%2F136_Theorems)-brightgreen.svg)]()
+[![Verification](https://img.shields.io/badge/Kernel-300_theorems%2C_0_sorry%2C_standard_axioms-brightgreen.svg)](docs/CLAIMS_AUDIT.md)
 [![Zero-Sorry Invariant](https://img.shields.io/badge/Zero--Sorry_Invariant-PASS_(0_sorry)-success.svg)]()
 [![Build Time](https://img.shields.io/badge/Build_Time-~2s-yellowgreen.svg)]()
 [![Dependencies](https://img.shields.io/badge/Dependencies-0_(Pure_Standalone_Lean_4)-informational.svg)]()
 [![Epistemic Standard](https://img.shields.io/badge/Epistemic_Standard-SocrateAI--Mathesis_Tier_A-purple.svg)]()
 
-> **The First Machine-Verified Formalization of String Theory Foundations, Double Field Theory, $K3 \times T^2$ Compactification, Mathieu $M_{24}$ Moonshine, and Dual-Scale Cosmology in Lean 4.**
+> **Machine-checked algebraic and arithmetic fragments that appear in string theory** — T-duality and $O(d,d;\mathbb{Z})$ algebra, tadpole bookkeeping, K3 Betti/Hodge arithmetic, $M_{24}$ dimension sums — in core Lean 4, without Mathlib.
+
+## Status: what is and is not proved
+
+The Lean kernel certifies each **statement as written**, not the physical meaning its docstring attaches to it. Read [`docs/CLAIMS_AUDIT.md`](docs/CLAIMS_AUDIT.md) before citing anything from this repository.
+
+| | |
+|---|---|
+| Measured | 300 source theorems, 0 `sorry`, 0 declared axioms; axioms used: `propext`, `Classical.choice`, `Quot.sound` (`lake env lean scripts/AxiomAudit.lean`) |
+| Nature of the theorems | 121 of 300 are closed numerical instances; 110 are closed by a single `decide` or `rfl` ([`docs/THEOREM_INVENTORY.md`](docs/THEOREM_INVENTORY.md)) |
+| Not formalized | No manifold, K3 surface, Calabi–Yau, modular form or group $M_{24}$ is defined. No conjecture (swampland, Sen, SYZ) is proved. Mathieu moonshine is not formalized. |
+| Fully quantified results | Classification of $O(1,1;\mathbb{Z})$ and $O(1,1;\mathbb{Q})$; T-duality $g \mapsto g^{-1}$ for every rational background, with spectrum exchange; $O(2,2;\mathbb{Z})$ as a matrix group (closure, generators, invariance of the pairing); Narain lattice $II_{d,d}$ even and non-degenerate for every $d$; negative controls throughout |
+| Related work | [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md) — Physlib, LeanVOA, the constructive ATLAS, `gbdl/ds-frontier` |
+| Provenance | Libraries synchronized from `SocrateAI-Scientific-Agora-LeanMaster` `main` at `aa78de1`; `ODDIntegerClassification`, `RationalTDuality`, `ODD22Matrix` and `NarainLattice` are new here and proposed upstream |
+
+The sections below are the original project description. Where they say "certified", "complete" or "136 theorems", the table above takes precedence.
 
 ---
 

@@ -1,7 +1,7 @@
 # Certified String Theory Formalization in Lean 4
 
 [![Lean 4](https://img.shields.io/badge/Lean_4-v4.33.1-blue.svg)](https://leanprover.github.io/)
-[![Verification](https://img.shields.io/badge/Kernel-192_theorems%2C_0_sorry%2C_standard_axioms-brightgreen.svg)](docs/CLAIMS_AUDIT.md)
+[![Verification](https://img.shields.io/badge/Kernel-300_theorems%2C_0_sorry%2C_standard_axioms-brightgreen.svg)](docs/CLAIMS_AUDIT.md)
 [![Zero-Sorry Invariant](https://img.shields.io/badge/Zero--Sorry_Invariant-PASS_(0_sorry)-success.svg)]()
 [![Build Time](https://img.shields.io/badge/Build_Time-~2s-yellowgreen.svg)]()
 [![Dependencies](https://img.shields.io/badge/Dependencies-0_(Pure_Standalone_Lean_4)-informational.svg)]()
@@ -15,12 +15,12 @@ The Lean kernel certifies each **statement as written**, not the physical meanin
 
 | | |
 |---|---|
-| Measured | 192 source theorems, 0 `sorry`, 0 declared axioms; axioms used: `propext`, `Classical.choice`, `Quot.sound` (`lake env lean scripts/AxiomAudit.lean`) |
-| Nature of the theorems | 100 of 192 are closed numerical instances; 95 are closed by a single `decide` or `rfl` ([`docs/THEOREM_INVENTORY.md`](docs/THEOREM_INVENTORY.md)) |
+| Measured | 300 source theorems, 0 `sorry`, 0 declared axioms; axioms used: `propext`, `Classical.choice`, `Quot.sound` (`lake env lean scripts/AxiomAudit.lean`) |
+| Nature of the theorems | 121 of 300 are closed numerical instances; 110 are closed by a single `decide` or `rfl` ([`docs/THEOREM_INVENTORY.md`](docs/THEOREM_INVENTORY.md)) |
 | Not formalized | No manifold, K3 surface, Calabi–Yau, modular form or group $M_{24}$ is defined. No conjecture (swampland, Sen, SYZ) is proved. Mathieu moonshine is not formalized. |
-| Fully quantified results | Classification $O(1,1;\mathbb{Z}) = \{\pm 1, \pm\sigma_1\}$, T-duality exchange for every diagonal background, $O(2,2;\mathbb{Z})$ pairing invariance under factorized dualities and B-shears, with negative controls |
+| Fully quantified results | Classification of $O(1,1;\mathbb{Z})$ and $O(1,1;\mathbb{Q})$; T-duality $g \mapsto g^{-1}$ for every rational background, with spectrum exchange; $O(2,2;\mathbb{Z})$ as a matrix group (closure, generators, invariance of the pairing); Narain lattice $II_{d,d}$ even and non-degenerate for every $d$; negative controls throughout |
 | Related work | [`docs/LITERATURE_REVIEW.md`](docs/LITERATURE_REVIEW.md) — Physlib, LeanVOA, the constructive ATLAS, `gbdl/ds-frontier` |
-| Provenance | Libraries synchronized from `SocrateAI-Scientific-Agora-LeanMaster` `main` at `aa78de1`; `DoubleFieldTheory/ODDIntegerClassification.lean` is new here |
+| Provenance | Libraries synchronized from `SocrateAI-Scientific-Agora-LeanMaster` `main` at `aa78de1`; `ODDIntegerClassification`, `RationalTDuality`, `ODD22Matrix` and `NarainLattice` are new here and proposed upstream |
 
 The sections below are the original project description. Where they say "certified", "complete" or "136 theorems", the table above takes precedence.
 

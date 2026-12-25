@@ -25,7 +25,7 @@ which satisfies the $O(D, D)$ duality condition $\mathcal{H}^T \eta \mathcal{H} 
 - **Non-Geometric Fluxes:** Provides the mathematical foundation for $T$-folds and non-geometric flux vacua ($R$-flux and $Q$-flux), essential for moduli stabilization.
 - **Singularity Resolution:** Eliminates unphysical coordinate singularities in cosmological collapse via doubled coordinate covariance.
 
-**Kernel Certified:** 0 sorry, 0 admit.
+**Kernel status:** no `sorry` or `admit`. The kernel certifies the statement as written, not its physical interpretation.
 -/
 
 namespace DoubleFieldTheory.GeneralizedGeometry

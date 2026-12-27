@@ -1,0 +1,288 @@
+{
+  "schema": "socrateai_statement_lock_v1",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "package": "PaperVerifications",
+  "modules": {
+    "PaperVerifications/C1_TwoHDMStability.lean": {
+      "gram_lightcone_determinant_identity": {
+        "sha256": "7d7507fbee3c62905595dbe8f96df3ceca465d0e4c59f3a2aa598f91fa0e7340",
+        "signature": "theorem gram_lightcone_determinant_identity (H : RatDoublet) : (gramK0 H) ^ 2 - vnormSq (gramKVec H) = 4 * ((H.a1 * H.c2 - H.b1 * H.d2 - H.c1 * H.a2 + H.d1 * H.b2) ^ 2 + (H.a1 * H.d2 + H.b1 * H.c2 - H.c1 * H.b2 - H.d1 * H.a2) ^ 2)"
+      },
+      "gram_in_future_lightcone": {
+        "sha256": "3fcc37fdf7f1c828851532a8cdf8fa11168a62a61d3c8c0662d822fc9ec3e5c4",
+        "signature": "theorem gram_in_future_lightcone (H : RatDoublet) : 0 ≤ gramK0 H ∧ vnormSq (gramKVec H) ≤ (gramK0 H) ^ 2"
+      },
+      "tanOp_annihilates_normal": {
+        "sha256": "041571def5948b4c23b539fb02af9c674cec2c55ef1754c3b26bdd9a28834044",
+        "signature": "theorem tanOp_annihilates_normal (η0 : Vec3) (E : Mat3) (k : Vec3) (hk : vnormSq k = 1) : mvec (tanOp η0 E k) k = ⟨0, 0, 0⟩"
+      },
+      "tanOp_quad_eq_QTan": {
+        "sha256": "d443d4014e5cbb2fea3caf43e00e9a9266843c98631c23c9752e64e4ef21134f",
+        "signature": "theorem tanOp_quad_eq_QTan (η0 : Vec3) (E : Mat3) (k u : Vec3) (hk : vnormSq k = 1) (hu : vdot k u = 0) : vdot u (mvec (tanOp η0 E k) u) = QTan η0 E k u"
+      },
+      "tanOp_cayley_hamilton_on_tangent": {
+        "sha256": "62a9f37a0664cb8a30b36f0163597f59322c50e8077b38a327f9923560ae7508",
+        "signature": "theorem tanOp_cayley_hamilton_on_tangent (η0 : Vec3) (E : Mat3) (k u : Vec3) (hE : E.IsSymm) (hk : vnormSq k = 1) (hu : vdot k u = 0) : mvec (tanOp η0 E k) (mvec (tanOp η0 E k) u) = vsub (vsmul (tanTrace η0 E k) (mvec (tanOp η0 E k) u)) (vsmul (tanDet2 η0 E k) u)"
+      },
+      "degenerate_tangent_cauchy_bound": {
+        "sha256": "d018c2b1754aed9b370617ccb0cd642544ddaa74b1ec113d5133601bc807de36",
+        "signature": "theorem degenerate_tangent_cauchy_bound (η0 ξ : Vec3) (E : Mat3) (k u : Vec3) (hE : E.IsSymm) (hk : vnormSq k = 1) (hu : vdot k u = 0) (hdet : tanDet2 η0 E k = 0) (htr : 0 < tanTrace η0 E k) (heig : mvec (tanOp η0 E k) (projPerp k ξ) = vsmul (tanTrace η0 E k) (projPerp k ξ)) : tanTrace η0 E k * (vdot ξ u) ^ 2 ≤ vnormSq (projPerp k ξ) * QTan η0 E k u"
+      },
+      "tooby_smith_satisfies_condC_fails_threeQuantifier": {
+        "sha256": "32fadef58b336dd953b1a17b6077278c32f3d2a92dbffd421796a38100e0cfb4",
+        "signature": "theorem tooby_smith_satisfies_condC_fails_threeQuantifier : ConditionC_Rat 0 tsXi 1 tsEta0 tsE ∧ ¬ ThreeQuantifierStable_Rat 0 tsXi 1 tsEta0 tsE"
+      },
+      "new_nonzero_grad_satisfies_condC_fails_threeQuantifier": {
+        "sha256": "dc1fb2fb2bd9e180e670fe5f7ad690e6d53dac72338272a5f2af99bd2881e2eb",
+        "signature": "theorem new_nonzero_grad_satisfies_condC_fails_threeQuantifier : ConditionC_Rat 0 tsXi 2 newEta0 newE ∧ gradJ4 newEta0 newE ⟨1, 0, 0⟩ ≠ ⟨0, 0, 0⟩ ∧ ¬ ThreeQuantifierStable_Rat 0 tsXi 2 newEta0 newE"
+      },
+      "ctl_restored_indefinite_stable": {
+        "sha256": "c0dd0087a471dfad5e0684ce79df59fb2d4b5d5bf503393f05b23432b7c80801",
+        "signature": "theorem ctl_restored_indefinite_stable : ∀ k : Vec3, vnormSq k ≤ 1 → 0 ≤ J4 2 newEta0 newE k ∧ (J2 (-1) ⟨1, 0, 0⟩ k < 0 → (J2 (-1) ⟨1, 0, 0⟩ k) ^ 2 ≤ 4 * (1 / 4) * J4 2 newEta0 newE k)"
+      },
+      "ctl_positive_delta2_stable": {
+        "sha256": "d8f2da4ea84196e6df18a7297b9fc6473b9b935c64f76eb9d729c4fddb008d2a",
+        "signature": "theorem ctl_positive_delta2_stable : tanDet2 newEta0 posDetE ⟨1, 0, 0⟩ = 1 / 2 ∧ ThreeQuantifierStable_Rat 0 tsXi 2 newEta0 posDetE"
+      }
+    },
+    "PaperVerifications/FrustratedK3T2Bridge.lean": {
+      "dualScaleInv_involutive": {
+        "sha256": "0f2bfb880e77402a0626b3d98032c0888711464377f31177f46ab270b99efdfc",
+        "signature": "theorem dualScaleInv_involutive {lam u : Rat} (hlam : 0 < lam) (hu : 0 < u) : dualScaleInv lam (dualScaleInv lam u) = u"
+      },
+      "frustratedEnergy_sq_excess": {
+        "sha256": "9597b546ab33b972d07eda969d1cf3354db8c5c3d051bad9219915f5556adb39",
+        "signature": "theorem frustratedEnergy_sq_excess {lam u : Rat} (hlam : 0 < lam) (hu : 0 < u) : (frustratedEnergy lam u) ^ 2 - 4 * lam = (u - lam / u) ^ 2 ∧ 4 * lam ≤ (frustratedEnergy lam u) ^ 2"
+      },
+      "frustratedEnergy_unique_min": {
+        "sha256": "7010c2a43b52fb0911d354a790cc2cdf8171a3f7fe6471a09a543b8d8dfb75f4",
+        "signature": "theorem frustratedEnergy_unique_min {lam u u0 : Rat} (hlam : 0 < lam) (hu : 0 < u) (hu0 : 0 < u0) (hfix : u0 ^ 2 = lam) : frustratedEnergy lam u0 ≤ frustratedEnergy lam u ∧ (frustratedEnergy lam u = frustratedEnergy lam u0 ↔ u = u0)"
+      },
+      "maxMinGap_sq_le_lam": {
+        "sha256": "1827855ba210d24e7297aeb57dbd9614d06700fe8ac300148ee8450871f239ab",
+        "signature": "theorem maxMinGap_sq_le_lam {lam u : Rat} (hlam : 0 < lam) (hu : 0 < u) : (maxMinGap lam u) ^ 2 ≤ lam ∧ ((maxMinGap lam u) ^ 2 = lam ↔ u ^ 2 = lam)"
+      },
+      "k3t2_closed_string_tduality_exact": {
+        "sha256": "1318c41f76143e17417acd84b2cd6c4c0b0d07738c735e24076f6633d9979abf",
+        "signature": "theorem k3t2_closed_string_tduality_exact (s : CircleState) {u : Rat} (hu : 0 < u) : closedStringMassSq (tDualState s) (dualScaleInv 1 u) = closedStringMassSq s u"
+      },
+      "k3t2_self_dual_frustration_bound": {
+        "sha256": "fe9041679754d210de9e3ee849db164a17a44cf7e5ce28278a5093de08fa35ef",
+        "signature": "theorem k3t2_self_dual_frustration_bound {u : Rat} (hu : 0 < u) : maxMinGap 1 u ≤ 1 ∧ (maxMinGap 1 u = 1 ↔ u = 1) ∧ ∀ (n w : Int), n ≠ 0 → w ≠ 0 → 2 ≤ closedStringMassSq ⟨n, w⟩ u"
+      },
+      "frustrated_k3t2_unified_bridge": {
+        "sha256": "673384fd243a668f9082027ceecf2eeec0b2b7abc6642b9317bcfdd1e2db9d0b",
+        "signature": "theorem frustrated_k3t2_unified_bridge {u tau : Rat} (hu : 0 < u) (htau : 0 < tau) : dimRealK3xT2 = 6 ∧ (maxMinGap 1 u) ^ 2 ≤ 1 ∧ (maxMinGap 2 tau) ^ 2 ≤ 2 ∧ mul3 (mul3 bainDualU (bctGramInv tau)) (transpose3 bainDualU) = scale3 2 (bctGram (2 / tau)) ∧ upperEdge 6 - 1 / 4 = 1 / 192"
+      },
+      "ctl_k3t2_away_from_selfdual_suboptimal": {
+        "sha256": "6a2a81bc960814ff1c8eac18e8cef305f5006cd524c6b25e305383e0595149c0",
+        "signature": "theorem ctl_k3t2_away_from_selfdual_suboptimal : maxMinGap 1 2 < 1 ∧ 2 < frustratedEnergy 1 2"
+      },
+      "ctl_bain_bcc_fcc_below_mcc_ceiling": {
+        "sha256": "7e4ef263088432a747c2547b52194de38fb661bf3995d47be504f127989f8634",
+        "signature": "theorem ctl_bain_bcc_fcc_below_mcc_ceiling : (maxMinGap 2 1) ^ 2 < 2 ∧ (maxMinGap 2 2) ^ 2 < 2"
+      },
+      "ctl_unfrustrated_single_scale_collapses": {
+        "sha256": "d8e505b9d4a1026f9f6344f9d9353c2f193a10b654bcb190a11038f9bb23d0f4",
+        "signature": "theorem ctl_unfrustrated_single_scale_collapses : ∀ eps : Rat, 0 < eps → ∃ u : Rat, 0 < u ∧ frustratedEnergy 0 u < eps"
+      }
+    },
+    "PaperVerifications/P0_1_DeSitterWindow.lean": {
+      "window_width": {
+        "sha256": "744767c1ed27be576177e66434a92d2690230539185d1392ff4228f17b524a4b",
+        "signature": "theorem window_width (m : Nat) (hm : 1 ≤ m) : upperEdge m - 1 / 4 = 1 / (4 * (m : Rat) * ((m : Rat) + 2))"
+      },
+      "upperEdge_six": {
+        "sha256": "6dc0dbe16872d834180ffdd06e355ec0c592d26da1adbe2dc2b984895cbaa90f",
+        "signature": "theorem upperEdge_six : upperEdge 6 = 49 / 192"
+      },
+      "upperEdge_three": {
+        "sha256": "fb2c6970ffa8ae41ca09d3599ae1eeda0cef1e7415b168016d2ba60ce9060dd9",
+        "signature": "theorem upperEdge_three : upperEdge 3 = 4 / 15"
+      },
+      "dS_disc_pos_iff": {
+        "sha256": "336a3a3201b4870e9d1075e8eb3a735e63852bdc372d422db7c3bfa5f7379041",
+        "signature": "theorem dS_disc_pos_iff (m : Nat) (hm : 1 ≤ m) {A B C : Rat} (hB : 0 < B) : 0 < dS_disc m A B C ↔ A * C / B ^ 2 < upperEdge m"
+      },
+      "dS_window_necessary": {
+        "sha256": "b0a93a99be40b2ddf5ca2a64bc71e60339828691ac19d34a07c960e29631bab1",
+        "signature": "theorem dS_window_necessary (m : Nat) (hm : 1 ≤ m) {A B C x : Rat} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hx : 0 < x) (hg : dS_g m A B C x = 0) (hpos : 0 < A - B * x + C * x ^ 2) (hmin : 0 < dS_g' m B C x) : 1 / 4 < A * C / B ^ 2 ∧ A * C / B ^ 2 < upperEdge m"
+      },
+      "dS_window_sufficient_rat": {
+        "sha256": "e84db5d142d1d6ef72cfb4ac20da29b98c9dec5ac855a42283e9ecbd6abead86",
+        "signature": "theorem dS_window_sufficient_rat (m : Nat) (hm : 1 ≤ m) {A B C d : Rat} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hd : 0 < d) (hdsq : d ^ 2 = dS_disc m A B C) (hlo : 1 / 4 < A * C / B ^ 2) : ∃ x : Rat, 0 < x ∧ dS_g m A B C x = 0 ∧ 0 < A - B * x + C * x ^ 2 ∧ 0 < dS_g' m B C x"
+      },
+      "tier1_perfect_square_rat": {
+        "sha256": "30887d8f0f2340f7bfc07074bb1b7c3cccc2cf3fb91094e103ed112d1310ab64",
+        "signature": "theorem tier1_perfect_square_rat {a b L : Rat} (hL : 0 < L) : a ^ 2 / L ^ 9 - 2 * a * b / L ^ 12 + b ^ 2 / L ^ 15 = (1 / L ^ 7) * (a / L - b / L ^ 4) ^ 2"
+      },
+      "tier1_on_minkowski_edge_rat": {
+        "sha256": "be7959415eda4d228907211333b356266caf8448a22efd7a396a3c9bf6180389",
+        "signature": "theorem tier1_on_minkowski_edge_rat {a b : Rat} (ha : 0 < a) (hb : 0 < b) : (a ^ 2 * b ^ 2) / (2 * a * b) ^ 2 = 1 / 4"
+      },
+      "dewitt_schur_kinetic_pos": {
+        "sha256": "bf7cdc5cf3be261655bc535d6768be35966e5dd529002c1685985dbbe8a60a9b",
+        "signature": "theorem dewitt_schur_kinetic_pos {K11 K12 K22 v1 v2 : Rat} (h11 : 0 < K11) (hdet : 0 < K11 * K22 - K12 ^ 2) (hnz : v1 ≠ 0 ∨ v2 ≠ 0) : 0 < K11 * v1 ^ 2 + 2 * K12 * v1 * v2 + K22 * v2 ^ 2"
+      },
+      "o33_tdual_all3_invariance": {
+        "sha256": "ba22e8f03523d3bfbffd888b2ad6a7604e203802a2868cbdd6d574ea21f4b4a3",
+        "signature": "theorem o33_tdual_all3_invariance (u v : O33Vec) : tDualAll3 (tDualAll3 u) = u ∧ o33Pairing (tDualAll3 u) (tDualAll3 v) = o33Pairing u v"
+      },
+      "ctl_minkowski_edge_fails": {
+        "sha256": "aacbb5ce48459b8c079214e903f2aa7055ea6e13927b69133e1daca1695363fa",
+        "signature": "theorem ctl_minkowski_edge_fails : ¬ (1 / 4 < (1 : Rat) * 1 / (2 : Rat) ^ 2)"
+      },
+      "ctl_merger_edge_fails": {
+        "sha256": "56821956193e5853a45cc1182228510af6d6156ac9ad04f043c048c2a80a0bd4",
+        "signature": "theorem ctl_merger_edge_fails : ¬ ((49 : Rat) * 192 / (192 : Rat) ^ 2 < upperEdge 6)"
+      },
+      "ctl_ads_no_dS_root": {
+        "sha256": "6b1b029a7978ce59f02e4b62a56e00908ddb793a61aec8a9d15d3ded072fb62c",
+        "signature": "theorem ctl_ads_no_dS_root : ¬ ∃ x : Rat, 0 < x ∧ dS_g 6 (6 / 25) 1 1 x = 0 ∧ 0 < (6 / 25 : Rat) - 1 * x + 1 * x ^ 2 ∧ 0 < dS_g' 6 1 1 x"
+      },
+      "ctl_nonvacuous_dS_witness": {
+        "sha256": "51c8bd841f253992bc50a5ef31eae290e62c70c5fca98a438860b79335ac133c",
+        "signature": "theorem ctl_nonvacuous_dS_witness : ∃ x : Rat, 0 < x ∧ dS_g 6 (65 / 256) 1 1 x = 0 ∧ 0 < (65 / 256 : Rat) - 1 * x + 1 * x ^ 2 ∧ 0 < dS_g' 6 1 1 x"
+      }
+    },
+    "PaperVerifications/P0_2_MirrorElectronStability.lean": {
+      "charge1_opens_decay": {
+        "sha256": "57e2ccb6693f3282fce1c7877c0b28972e21b099c415dce8b82ed7da9e99e5b9",
+        "signature": "theorem charge1_opens_decay : Allowed 1 (-3)"
+      },
+      "charge2_closes_decay": {
+        "sha256": "636b48f80e578cccd6ed790efe69c3046014e000a134c972d73088c9c1d5a9bc",
+        "signature": "theorem charge2_closes_decay (S : Int) (hS : S % 6 = 0) : ¬ Allowed 2 (-3 - S)"
+      },
+      "charge2_closes_odd_electron_decay": {
+        "sha256": "8ac9adb013b0c57fb925e02e015287085c1d98e44355339ad55bbbef661eb144",
+        "signature": "theorem charge2_closes_odd_electron_decay (k S : Int) (hS : S % 6 = 0) : ¬ Allowed 2 (-(6 * k + 3) - S)"
+      },
+      "charge2_allows_pair_oscillation": {
+        "sha256": "52ae3de5fc440bc8b3573bd4b9b0d7a5f839b3815b75a1c80948f1956fa40256",
+        "signature": "theorem charge2_allows_pair_oscillation : Allowed 2 (-6)"
+      },
+      "charge2_allowed_iff_dvd6": {
+        "sha256": "03241e4cb1bb980f6ed69e40264b08bd99e64e6320f99e11da036095f4d1e255",
+        "signature": "theorem charge2_allowed_iff_dvd6 (q : Int) : Allowed 2 q ↔ q % 6 = 0"
+      },
+      "no_majorana_without_Phi": {
+        "sha256": "e931710823650b75a3f3150a50f8e204f4fc3e17f3978d3db7999f8796e650f1",
+        "signature": "theorem no_majorana_without_Phi : ¬ LeptonOK 2 0 0"
+      },
+      "majorana_with_one_Phi": {
+        "sha256": "bdc4730a753e11b2553434c1c005bd02452eecad5a7f4a5b998d0168dfa5b0e1",
+        "signature": "theorem majorana_with_one_Phi : LeptonOK 2 1 0"
+      },
+      "majorana_iff_odd_Phi": {
+        "sha256": "0aa2fa1cea69bacab83b3cc98cbdc47cae0994b070fd8199474967caf00db650",
+        "signature": "theorem majorana_iff_odd_Phi (c d : Int) : LeptonOK 2 c d ↔ (c - d) % 2 = 1"
+      },
+      "ctl_odd_final_state_allowed": {
+        "sha256": "b38edf701e3774788a08a411f8b4a75a3034d0e15b3149c759ef2ddef89b1c75",
+        "signature": "theorem ctl_odd_final_state_allowed : Allowed 2 (-3 - (-3))"
+      },
+      "ctl_charge3_blocks_single_allows_triple": {
+        "sha256": "e747a35d5547835a9b6d96507bab28fed2f108adfe904166af70dd03bced7549",
+        "signature": "theorem ctl_charge3_blocks_single_allows_triple : ¬ Allowed 3 (-3) ∧ Allowed 3 (-9)"
+      }
+    },
+    "PaperVerifications/P0_3_FrustratedLatticeCasimir.lean": {
+      "bctGram_det": {
+        "sha256": "3c2063fb73f3e44875cc4ad54573ed680a4e0ce0c0c73fcc483ff8b195cf237f",
+        "signature": "theorem bctGram_det (tau : Rat) : det3 (bctGram tau) = tau / 4"
+      },
+      "bctGram_inv_right": {
+        "sha256": "43585894fa606c6b6231479b675c6ef9d976f29355b3926d48dbce9e8ce5d716",
+        "signature": "theorem bctGram_inv_right (tau : Rat) (ht : tau ≠ 0) : mul3 (bctGram tau) (bctGramInv tau) = id3"
+      },
+      "bainDualU_unimodular": {
+        "sha256": "88fd9702ea3b7f0faecf395179ffc573b5e898e224f9ed232fc40c7842e860d2",
+        "signature": "theorem bainDualU_unimodular : det3 bainDualU = 1"
+      },
+      "bct_exact_dual_isometry": {
+        "sha256": "bf2d359448e5ed4e685cf590dbc82eb6e1b6d05a594fde2c2b684bd69a03c9ee",
+        "signature": "theorem bct_exact_dual_isometry (tau : Rat) (ht : tau ≠ 0) : mul3 (mul3 bainDualU (bctGramInv tau)) (transpose3 bainDualU) = scale3 2 (bctGram (2 / tau))"
+      },
+      "bct_duality_involution": {
+        "sha256": "50c8f0bdcf97a51d1c69db50227960b4d23e391b59b70610d6f9de512476841f",
+        "signature": "theorem bct_duality_involution (tau : Rat) (ht : tau ≠ 0) : 2 / (2 / tau) = tau"
+      },
+      "bct_dual_norm_cube_eq": {
+        "sha256": "49232d6daa5f38abea8beb6732c2079a254ca10122b58106b8b134af4efce879",
+        "signature": "theorem bct_dual_norm_cube_eq (tau : Rat) (ht : tau ≠ 0) : bctMinNormCube (2 / tau) = bctDualMinNormCube tau"
+      },
+      "bct_norm_diff_factorization": {
+        "sha256": "eb5689e593e7f6aa4977d708a942a8fd0c1662d765cecac1715879950f46073e",
+        "signature": "theorem bct_norm_diff_factorization (tau : Rat) : tau * (2 + tau) ^ 3 - 4 * (tau + 1) ^ 3 = (tau ^ 2 - 2) * ((tau + 1) ^ 2 + 1)"
+      },
+      "bct_isodual_order_iff": {
+        "sha256": "ebf726a2d517eb96cfcf26de56c919a9ed572de4167c1e5f3865e66dff3bf701",
+        "signature": "theorem bct_isodual_order_iff (tau : Rat) (ht : 0 < tau) : (bctMinNormCube tau < bctDualMinNormCube tau ↔ tau ^ 2 < 2) ∧ (bctDualMinNormCube tau < bctMinNormCube tau ↔ 2 < tau ^ 2)"
+      },
+      "bct_minNormCube_strictMono_on_bain": {
+        "sha256": "aa88baafdf4f4e22c6ce1c4c77eddbf70900620baf9b73abdc849741de640340",
+        "signature": "theorem bct_minNormCube_strictMono_on_bain {t1 t2 : Rat} (h1 : 1 ≤ t1) (h12 : t1 < t2) : bctMinNormCube t1 < bctMinNormCube t2"
+      },
+      "bct_dualMinNormCube_strictAnti_on_bain": {
+        "sha256": "c494fe0ba39b2973eddd19fb33541947f6e14366ac695005b73b0b943f4a06eb",
+        "signature": "theorem bct_dualMinNormCube_strictAnti_on_bain {t1 t2 : Rat} (h1 : 0 < t1) (h12 : t1 < t2) (h2 : t2 ≤ 2) : bctDualMinNormCube t2 < bctDualMinNormCube t1"
+      },
+      "bct_pareto_frontier_bain": {
+        "sha256": "9684938b3777817c6a54b2544b2937cb981338a98e079a2ce2daa9dda8f27e34",
+        "signature": "theorem bct_pareto_frontier_bain {t1 t2 : Rat} (h1 : 1 ≤ t1) (h12 : t1 < t2) (h2 : t2 ≤ 2) : bctMinNormCube t1 < bctMinNormCube t2 ∧ bctDualMinNormCube t2 < bctDualMinNormCube t1"
+      },
+      "bct_mcc_strictly_dominates_bcc_fcc": {
+        "sha256": "581bdfb8f36b36d6582e8c0ceb7cc1f06fa3feb10a11d8beb1577e7a360447dc",
+        "signature": "theorem bct_mcc_strictly_dominates_bcc_fcc : (27 / 16 : Rat) < min (bctMinNormCube (141421 / 100000)) (bctDualMinNormCube (141421 / 100000))"
+      },
+      "ctl_bcc_fcc_not_isodual": {
+        "sha256": "e2a6a7dba859134d17d92f25bd4c1386a14890be1f8743ac388a7ace238c46c9",
+        "signature": "theorem ctl_bcc_fcc_not_isodual : bctMinNormCube 1 ≠ bctDualMinNormCube 1 ∧ bctMinNormCube 2 ≠ bctDualMinNormCube 2"
+      },
+      "ctl_below_bcc_fails_mono": {
+        "sha256": "84149c8943917258fcb6a5df36cc7344d24b1a3b95d44cc8cd72a4b5384234a5",
+        "signature": "theorem ctl_below_bcc_fails_mono : bctMinNormCube 1 < bctMinNormCube (1 / 2)"
+      }
+    },
+    "PaperVerifications/P0_4_DESIThawingConstraints.lean": {
+      "wCPL_today": {
+        "sha256": "02362896a20f0a1f272c85c6177fb2567d9ac6b38ef59d6dcf01e7e72eff38ff",
+        "signature": "theorem wCPL_today (w0 wa : Rat) : wCPL w0 wa 1 = w0"
+      },
+      "wCPL_early": {
+        "sha256": "084cca0e626f0ba385d6c1387854c6b06eea2128d821220a8b6a9493365f8cf4",
+        "signature": "theorem wCPL_early (w0 wa : Rat) : wCPL w0 wa 0 = w0 + wa"
+      },
+      "canonical_thawing_never_phantom": {
+        "sha256": "a7a92cf5fbd0451155060622a9f6b6e72b9e4c33238a3e2f4761f915223e76a3",
+        "signature": "theorem canonical_thawing_never_phantom {w0 wa a : Rat} (ht : IsCanonicalThawing w0 wa) (ha0 : 0 ≤ a) (ha1 : a ≤ 1) : -1 ≤ wCPL w0 wa a"
+      },
+      "phantom_disjoint_from_thawing": {
+        "sha256": "f42ff6c9201b20b734c33052fbadb25ed88bf0f5bb631e681bd015bfcf3c8077",
+        "signature": "theorem phantom_disjoint_from_thawing (w0 wa : Rat) : CrossesPhantom w0 wa → ¬ IsCanonicalThawing w0 wa"
+      },
+      "cpl_phantom_crossing_unique": {
+        "sha256": "6821d3cc0ab578311e67b252d767d0cb538d3bf1e5580f41ba88955cc89abb13",
+        "signature": "theorem cpl_phantom_crossing_unique {w0 wa : Rat} (htoday : -1 < w0) (hph : CrossesPhantom w0 wa) : let a_cross := (w0 + wa + 1) / wa 0 < a_cross ∧ a_cross < 1 ∧ wCPL w0 wa a_cross = -1 ∧ ∀ a : Rat, wCPL w0 wa a = -1 → a = a_cross"
+      },
+      "desi_dr2_cmb_phantom_crossing": {
+        "sha256": "15cac7ba8dd3c8e7b58aab55e013ca83e000f54fdf7b28891a9e2cc8e6b2dc4d",
+        "signature": "theorem desi_dr2_cmb_phantom_crossing : CrossesPhantom (-752 / 1000) (-860 / 1000) ∧ wCPL (-752 / 1000) (-860 / 1000) (153 / 215) = -1"
+      },
+      "gateG4_refuted_takes_priority": {
+        "sha256": "caec24b2d586f270f424dc9d5c741d41cb46c6ba1ccc244c6f90795ea69b5467",
+        "signature": "theorem gateG4_refuted_takes_priority (db dl : Rat) (h : 1183 / 100 < db) : classifyGateG4 db dl = GateG4Verdict.refuted ∧ classifyGateG4 db dl ≠ GateG4Verdict.supported"
+      },
+      "ctl_lcdm_not_phantom": {
+        "sha256": "5935c30a69f3f2ed98c475844d0aeba933fdcd833f37c38964f26debebdf1577",
+        "signature": "theorem ctl_lcdm_not_phantom : ¬ CrossesPhantom (-1) 0"
+      },
+      "ctl_thawing_nonvacuous": {
+        "sha256": "0afe492f3aebf278d39d5c85f680894c14e61f9b384e1cf9db5aff3ff06a2e06",
+        "signature": "theorem ctl_thawing_nonvacuous : IsCanonicalThawing (-9 / 10) (-1 / 10)"
+      }
+    }
+  },
+  "total_locked_statements": 67
+}

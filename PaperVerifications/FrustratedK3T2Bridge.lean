@@ -191,7 +191,7 @@ theorem k3t2_closed_string_tduality_exact (s : CircleState) {u : Rat} (hu : 0 < 
 /-- Baby-World `K3 × T²` self-dual gap maximization (`λ = 1`):
     the lightest-state gap `min(M²(0,1;u), M²(1,0;u))` is bounded above by `1` for ALL `u > 0`,
     attaining `1` uniquely at the Buscher self-dual point `u = 1` (`R = √α'`), and every
-    doubly-excited state (`n ≠ 0, w ≠ 0`) has mass squared bounded strictly below by `2`. -/
+    doubly-excited state (`n ≠ 0, w ≠ 0`) has mass squared at least `2` (equality at `n = w = 1`, `u = 1`). -/
 theorem k3t2_self_dual_frustration_bound {u : Rat} (hu : 0 < u) :
     maxMinGap 1 u ≤ 1
     ∧ (maxMinGap 1 u = 1 ↔ u = 1)

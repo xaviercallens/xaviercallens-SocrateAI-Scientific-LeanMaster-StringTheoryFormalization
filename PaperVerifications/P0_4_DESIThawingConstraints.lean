@@ -6,8 +6,7 @@
   Acoustic Oscillations and Cosmological Constraints*, `arXiv:2503.14738` (Mar 2025).
 - DESI Collaboration (K. Lodha et al.), *Extended Dark Energy analysis using DESI DR2 BAO
   measurements*, `arXiv:2503.14743` (Mar 2025).
-**Pure-Rust Empirical Companion:** `SocrateAI-Scientific-Cosmology-DeSitterWindow` (PR #11,
-merged) and `rusty-SUNDIALS` (`crates/dsw-cosmology-ode`, `crates/dsw-g4-likelihood`, PRs #102–#104).
+**Pure-Rust Empirical Companion:** `rusty-SUNDIALS` (`crates/dsw-cosmology-ode`, `crates/dsw-g4-likelihood`, PRs #102–#104).
 
 ## Scope (Mathlib-Free Lean 4.33.1 Core)
 Universally quantified exact rational theorems on the Chevallier–Polarski–Linder (CPL)

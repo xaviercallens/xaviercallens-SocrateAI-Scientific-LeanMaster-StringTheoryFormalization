@@ -388,7 +388,7 @@ def tDualDir3 (u : O33Vec) : O33Vec :=
 def tDualAll3 (u : O33Vec) : O33Vec :=
   tDualDir3 (tDualDir2 (tDualDir1 u))
 
-/-- Every factorized `O(3,3;ℤ)` T-duality generator is an involution preserving `o33Pairing`. -/
+/-- The composite `T₁ ∘ T₂ ∘ T₃` in `O(3,3;ℤ)` is an involution preserving `o33Pairing`. -/
 theorem o33_tdual_all3_invariance (u v : O33Vec) :
     tDualAll3 (tDualAll3 u) = u ∧ o33Pairing (tDualAll3 u) (tDualAll3 v) = o33Pairing u v := by
   unfold tDualAll3 tDualDir1 tDualDir2 tDualDir3 o33Pairing

@@ -282,7 +282,73 @@
         "sha256": "0afe492f3aebf278d39d5c85f680894c14e61f9b384e1cf9db5aff3ff06a2e06",
         "signature": "theorem ctl_thawing_nonvacuous : IsCanonicalThawing (-9 / 10) (-1 / 10)"
       }
+    },
+    "PaperVerifications/C2_TFoldBlackHole.lean": {
+      "faizalGQ_preserves_eta": {
+        "sha256": "ec0e3386daabcd3cbc737d1dc8c45dcf65adc228349dd2bb35e6b864001c72b9",
+        "signature": "theorem faizalGQ_preserves_eta (n : Int) (u v : Vec6) : etaDot6 (applyGQ n u) (applyGQ n v) = etaDot6 u v"
+      },
+      "faizalGQ_compose": {
+        "sha256": "b6bb23ad135501dfa6ea7b1178f6b280e067e8111283c033cd9e33153f4c718a",
+        "signature": "theorem faizalGQ_compose (n m : Int) (v : Vec6) : applyGQ n (applyGQ m v) = applyGQ (n + m) v"
+      },
+      "faizalGQ_inv": {
+        "sha256": "1ee09a332b09cf4c7c8845176d800c8f00760e9c0044a647be6b230ef857f01d",
+        "signature": "theorem faizalGQ_inv (n : Int) (v : Vec6) : applyGQ n (applyGQ (-n) v) = v"
+      },
+      "faizalGQ_buscher_conjugation": {
+        "sha256": "6c3a7eb2ac6cd4bde536085fcba2642e547b9599f9715fcfd528160ec3f743e1",
+        "signature": "theorem faizalGQ_buscher_conjugation (n : Int) (v : Vec6) : applyBuscherYZ (applyB23 n (applyBuscherYZ v)) = applyGQ n v"
+      },
+      "faizalGQ_iter": {
+        "sha256": "1a65686f5e6e9c7cdfff3481d14e177937fbb53599d409303e0ab2dca7fd1c56",
+        "signature": "theorem faizalGQ_iter (n : Int) (k : Nat) (v : Vec6) : iter6 (applyGQ n) k v = applyGQ ((k : Int) * n) v"
+      },
+      "taub_nut_parabolic_cocycle_obstruction": {
+        "sha256": "cccd67f00948fbe416ffb459f6ef1b6e2a7316836c64afb76982afe7117bc62e",
+        "signature": "theorem taub_nut_parabolic_cocycle_obstruction {nKKM : Nat} (hK : 1 ≤ nKKM) (n : Int) : (∀ v : Vec6, iter6 (applyGQ n) nKKM v = v) ↔ n = 0"
+      },
+      "elliptic_buscherYZ_taub_nut_admissible": {
+        "sha256": "41e4c6f56828b531510b14207a579d95bc641d7c6343f577a575816f8374cc0c",
+        "signature": "theorem elliptic_buscherYZ_taub_nut_admissible (m : Nat) (u v : Vec6) : etaDot6 (applyBuscherYZ u) (applyBuscherYZ v) = etaDot6 u v ∧ iter6 applyBuscherYZ (2 * m) v = v"
+      },
+      "symplecticLift_preserves_dirac_pairing": {
+        "sha256": "8e5593c08b88a1f339cfa475f7aa2e27dff07ad389a19e9dcfbafc89765f982e",
+        "signature": "theorem symplecticLift_preserves_dirac_pairing (n : Int) (p q p' q' : Vec6) : diracPairing (applyGQ (-n) p) (applyGQT n q) (applyGQ (-n) p') (applyGQT n q') = diracPairing p q p' q'"
+      },
+      "o66_quartic_delta_invariant": {
+        "sha256": "c5320754581e697d40d2ff12c8d4221f983491d93fc54b4aee0b36cd0719777d",
+        "signature": "theorem o66_quartic_delta_invariant (n : Int) (Q P : Vec12) : quarticDelta12 (applyH66 n Q) (applyH66 n P) = quarticDelta12 Q P"
+      },
+      "seed_quartic_eq_stu_and_exit": {
+        "sha256": "04a4be9d1dbce2fde9d8ad7e4543694a95a094e7f9fa5295677ddc43ecd5f3f1",
+        "signature": "theorem seed_quartic_eq_stu_and_exit (n nP nF1 nKKM nNS5 : Int) : quarticDelta12 (seedQ12 nP nF1) (seedP12 nKKM nNS5) = 4 * nF1 * nP * nNS5 * nKKM ∧ stuI4Int 0 nF1 nNS5 nKKM nP 0 0 0 = 4 * nF1 * nP * nNS5 * nKKM ∧ applyH66 n (seedP12 nKKM nNS5) = seedP12 nKKM nNS5 ∧ (applyH66 n (seedQ12 nP nF1)).act.x2 = -(n * nF1)"
+      },
+      "emd_scalar_eom_cancellation_rat": {
+        "sha256": "75336c81d52d9cab33db2820cc27d22b736773d823aacf3a59251d1efeed8909",
+        "signature": "theorem emd_scalar_eom_cancellation_rat {r M Sig P Q : Rat} (hR : r ^ 2 - Sig ^ 2 ≠ 0) (hSig : 2 * M * Sig = P ^ 2 - Q ^ 2) : let R2 := r ^ 2 - Sig ^ 2 let Delta := r ^ 2 - 2 * M * r + (P ^ 2 + Q ^ 2 - Sig ^ 2) (-Sig * ((2 * r - 2 * M) * R2 - Delta * (2 * r)) + (P ^ 2 * (r - Sig) ^ 2 - Q ^ 2 * (r + Sig) ^ 2)) / R2 ^ 2 = 0"
+      },
+      "rn_smarr_g4_restored_rat": {
+        "sha256": "89ec36c16130d0dd0f5476339fd0848e8aca16f58f61dee157cfa33f0bf88fa5",
+        "signature": "theorem rn_smarr_g4_restored_rat {rH Th G4 : Rat} (hrH : rH ≠ 0) (hG4 : G4 ≠ 0) : (rH ^ 2 - Th ^ 2) / (2 * G4 * rH) + (Th / rH) * (Th / G4) = (rH ^ 2 + Th ^ 2) / (2 * G4 * rH)"
+      },
+      "tfold_fiber_contraction_and_selfdual_bridge": {
+        "sha256": "2a06696d23d9e1322483c4ce99b05becb5a4d5eae446d6c8338210d494cc7f23",
+        "signature": "theorem tfold_fiber_contraction_and_selfdual_bridge {u b : Rat} (hu : 0 < u) (hb : b ≠ 0) : 0 < tfoldFiberDet u b ∧ tfoldFiberDet u b < tfoldFiberDet u 0 ∧ 2 ≤ frustratedEnergy 1 u"
+      },
+      "ctl_parabolic_fails_hopf_rat": {
+        "sha256": "16e8617e56ae79d15ad2220924c0a146a2b756b7d39ba056cffda53b6ce2da99",
+        "signature": "theorem ctl_parabolic_fails_hopf_rat {nKKM : Nat} (hK : 1 ≤ nKKM) {n : Int} (hn : n ≠ 0) : ¬ (∀ v : Vec6, iter6 (applyGQ n) nKKM v = v)"
+      },
+      "ctl_mixed_G4_smarr_fails_rat": {
+        "sha256": "f51fd105653c345a94febe79f0c787562113b6ecbe25514b5ad115b080257439",
+        "signature": "theorem ctl_mixed_G4_smarr_fails_rat {rH Th G4 : Rat} (hG4 : 0 < G4) (hG4ne : G4 ≠ 1) (hTh : 0 ≤ Th) (hrH : Th < rH) : (rH ^ 2 - Th ^ 2) / (2 * G4 * rH) + (Th / rH) * Th ≠ (rH ^ 2 + Th ^ 2) / (2 * rH)"
+      },
+      "ctl_subhorizon_probe_neg_rat": {
+        "sha256": "7c349ce482d253589d0b461e83cc1938df14d4ef98e200132b289c6c709b60f4",
+        "signature": "theorem ctl_subhorizon_probe_neg_rat {M Th r : Rat} (hM : 0 < M) (hTh : 0 < Th) (hr : 0 < r) (hsmall : r < Th ^ 2 / M) : 2 * M / r ^ 3 - 2 * Th ^ 2 / r ^ 4 < 0"
+      }
     }
   },
-  "total_locked_statements": 67
+  "total_locked_statements": 83
 }
